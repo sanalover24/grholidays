@@ -1,0 +1,80 @@
+.trustBar {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 3rem 0;
+  margin-top: -5px; /* seamless connection if hero has no bottom padding */
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.features {
+  display: flex;
+  gap: 3rem;
+  flex: 1;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.icon {
+  color: var(--color-secondary);
+  display: flex;
+}
+
+.counters {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(255,255,255,0.1);
+  padding: 1.5rem 3rem;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.counterItem h3 {
+  font-family: var(--font-numbers);
+  font-size: 2.5rem;
+  color: var(--color-secondary);
+  margin-bottom: 0.2rem;
+  line-height: 1;
+}
+
+.counterItem span {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.divider {
+  width: 1px;
+  height: 50px;
+  background-color: rgba(255,255,255,0.2);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+  }
+  .features {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .counters {
+    width: 100%;
+    justify-content: center;
+  }
+}

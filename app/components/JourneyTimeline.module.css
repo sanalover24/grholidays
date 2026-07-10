@@ -1,0 +1,131 @@
+.timelineSection {
+  background-color: var(--color-background);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.heading {
+  font-size: 3rem;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: rgba(15, 61, 62, 0.1);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.timelineItem {
+  position: relative;
+  width: 50%;
+  padding: 2rem;
+  z-index: 1;
+}
+
+.timelineItem.left {
+  left: 0;
+  text-align: right;
+  padding-right: 3rem;
+}
+
+.timelineItem.right {
+  left: 50%;
+  text-align: left;
+  padding-left: 3rem;
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-secondary);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 4px rgba(201, 161, 74, 0.2);
+}
+
+.timelineItem.left .dot {
+  right: -10px;
+}
+
+.timelineItem.right .dot {
+  left: -10px;
+}
+
+.content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.timelineItem:hover .content {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.dayBadge {
+  display: inline-block;
+  background-color: rgba(31, 138, 166, 0.1);
+  color: var(--color-accent);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-numbers);
+}
+
+.title {
+  font-size: 1.5rem;
+  color: var(--color-dark);
+  margin-bottom: 0.5rem;
+}
+
+.desc {
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .line {
+    left: 20px;
+  }
+  .timelineItem {
+    width: 100%;
+    left: 0 !important;
+    text-align: left !important;
+    padding-left: 60px !important;
+    padding-right: 0 !important;
+  }
+  .dot {
+    left: 10px !important;
+  }
+}

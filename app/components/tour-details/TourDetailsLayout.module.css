@@ -1,0 +1,43 @@
+.pageContainer {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.contentWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: start;
+}
+
+.mainContent {
+  width: 100%;
+  min-width: 0; /* Prevents flex/grid blowouts */
+}
+
+.sidebarContent {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .contentWrapper {
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .contentWrapper {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .sidebarContent {
+    /* Reset sticky behavior on mobile so it flows naturally */
+    position: static;
+    order: 2;
+  }
+}
