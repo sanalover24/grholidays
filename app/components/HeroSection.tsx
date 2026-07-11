@@ -13,7 +13,7 @@ export default function HeroSection() {
 
   const handleStartPlanning = (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `Hello Walkers Tours! I'd like to start planning a trip.\n\n*Destination:* ${destination || 'Not decided'}\n*Arrival:* ${arrival || 'Not decided'}\n*Departure:* ${departure || 'Not decided'}\n*Guests:* ${guests}`;
+    const message = `Hello Grand Royal Tours! I'd like to start planning a trip.\n\n*Destination:* ${destination || 'Not decided'}\n*Arrival:* ${arrival || 'Not decided'}\n*Departure:* ${departure || 'Not decided'}\n*Guests:* ${guests}`;
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/94740938060?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');
@@ -58,12 +58,26 @@ export default function HeroSection() {
             <h3 style={{ textAlign: 'left' }}>Start Planning</h3>
             <div className={styles.formGroup} style={{ textAlign: 'left' }}>
               <label>Destination</label>
-              <input 
-                type="text" 
-                placeholder="Where to?" 
+              <select 
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
-              />
+              >
+                <option value="" disabled>Select a destination</option>
+                <option value="Colombo">Colombo</option>
+                <option value="Kandy">Kandy</option>
+                <option value="Galle">Galle</option>
+                <option value="Ella">Ella</option>
+                <option value="Nuwara Eliya">Nuwara Eliya</option>
+                <option value="Sigiriya">Sigiriya</option>
+                <option value="Yala">Yala</option>
+                <option value="Mirissa">Mirissa</option>
+                <option value="Bentota">Bentota</option>
+                <option value="Anuradhapura">Anuradhapura</option>
+                <option value="Polonnaruwa">Polonnaruwa</option>
+                <option value="Trincomalee">Trincomalee</option>
+                <option value="Arugam Bay">Arugam Bay</option>
+                <option value="Jaffna">Jaffna</option>
+              </select>
             </div>
             <div className={styles.formRow} style={{ textAlign: 'left' }}>
               <div className={styles.formGroup}>

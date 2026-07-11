@@ -8,6 +8,7 @@ import { Menu, X, ChevronDown, Search, MessageSquare } from "lucide-react";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileToursOpen, setMobileToursOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -87,15 +88,31 @@ export default function Navbar() {
             <div className={styles.mobileNavLinks}>
               <Link href="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
               <div className={styles.mobileDropdown}>
-                <span className={styles.mobileDropdownTitle}>Tours</span>
-                <div className={styles.mobileDropdownLinks}>
-                  <Link href="/tours/chalo-colombo" onClick={() => setMobileMenuOpen(false)}>Chalo Colombo</Link>
-                  <Link href="/tours/beach" onClick={() => setMobileMenuOpen(false)}>Beach Tours</Link>
-                  <Link href="/tours/cultural" onClick={() => setMobileMenuOpen(false)}>Cultural Tours</Link>
-                  <Link href="/tours/adventure" onClick={() => setMobileMenuOpen(false)}>Adventure Tours</Link>
-                  <Link href="/tours/wildlife" onClick={() => setMobileMenuOpen(false)}>Wildlife Tours</Link>
-                  <Link href="/tours/ayurvedic" onClick={() => setMobileMenuOpen(false)}>Ayurvedic Tours</Link>
-                </div>
+                <button 
+                  className={styles.mobileDropdownTitle} 
+                  onClick={() => setMobileToursOpen(!mobileToursOpen)}
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', padding: 0 }}
+                >
+                  Tours <ChevronDown size={20} style={{ transform: mobileToursOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }} />
+                </button>
+                <AnimatePresence>
+                  {mobileToursOpen && (
+                    <motion.div 
+                      className={styles.mobileDropdownLinks}
+                      initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                      animate={{ height: 'auto', opacity: 1, marginTop: '1rem' }}
+                      exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <Link href="/tours/chalo-colombo" onClick={() => setMobileMenuOpen(false)}>Chalo Colombo</Link>
+                      <Link href="/tours/beach" onClick={() => setMobileMenuOpen(false)}>Beach Tours</Link>
+                      <Link href="/tours/cultural" onClick={() => setMobileMenuOpen(false)}>Cultural Tours</Link>
+                      <Link href="/tours/adventure" onClick={() => setMobileMenuOpen(false)}>Adventure Tours</Link>
+                      <Link href="/tours/wildlife" onClick={() => setMobileMenuOpen(false)}>Wildlife Tours</Link>
+                      <Link href="/tours/ayurvedic" onClick={() => setMobileMenuOpen(false)}>Ayurvedic Tours</Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
               <Link href="/destinations" onClick={() => setMobileMenuOpen(false)}>Destinations</Link>
               <Link href="/experiences" onClick={() => setMobileMenuOpen(false)}>Experiences</Link>
