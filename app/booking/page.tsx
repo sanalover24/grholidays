@@ -23,7 +23,7 @@ export default function BookingPage() {
     const text = `Hello Grand Royal Tours! I'd like to book a tour.\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone}\n*Tour:* ${formData.tourName}\n*Date:* ${formData.arrival}\n*Guests:* ${formData.guests}\n*Message:* ${formData.message}`;
     const encodedMessage = encodeURIComponent(text);
     const whatsappUrl = `https://wa.me/94778141299?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+    window.location.href = whatsappUrl;
   };
 
   return (

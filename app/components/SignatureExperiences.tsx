@@ -5,12 +5,12 @@ import { ArrowRight } from "lucide-react";
 
 export default function SignatureExperiences() {
   const experiences = [
-    { title: "Luxury Honeymoon", image: "/luxury_safari.png" },
-    { title: "Wildlife Safari", image: "/sri_lankan_food.png" },
-    { title: "Tea Plantation", image: "/hero_beach.png" },
-    { title: "Whale Watching", image: "/tea_estate.png" },
-    { title: "Ayurveda Retreat", image: "/galle_fort.png" },
-    { title: "Helicopter Tours", image: "/happy_couple.png" }
+    { title: "Luxury Honeymoon", image: "/happy_couple.png" },
+    { title: "Wildlife Safari", image: "/luxury_safari.png" },
+    { title: "Tea Plantations", image: "/tea_estate.png" },
+    { title: "Scenic Train Rides", image: "/train_journey.png" },
+    { title: "Cultural Heritage", image: "/culture_temple.png" },
+    { title: "Authentic Cuisine", image: "/sri_lankan_food.png" }
   ];
 
   return (

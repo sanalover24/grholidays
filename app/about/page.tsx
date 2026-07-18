@@ -23,6 +23,8 @@ export default function AboutPage() {
         </motion.div>
       </section>
 
+      <MeetOurDriver />
+
       <section className={styles.storySection}>
         <div className={`container ${styles.storyContainer}`}>
           <motion.div
@@ -43,7 +45,6 @@ export default function AboutPage() {
       </section>
 
       <WhyChooseUs />
-      <MeetOurDriver />
       <Process />
       <TrustBar />
     </main>
