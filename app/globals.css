@@ -13,12 +13,12 @@
   --font-numbers: var(--font-dmsans), sans-serif;
 
   --border-radius: 24px;
-  --spacing-section: 120px;
+  --spacing-section: 70px;
 }
 
 @media (max-width: 768px) {
   :root {
-    --spacing-section: 60px;
+    --spacing-section: 40px;
     --border-radius: 16px;
   }
 }

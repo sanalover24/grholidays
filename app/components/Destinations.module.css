@@ -1,5 +1,6 @@
 .destinations {
   background-color: #fff;
+  padding: 3rem 0 !important;
 }
 
 .header {
@@ -28,18 +29,35 @@
   font-size: 1.1rem;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.sliderContainer {
+  display: flex;
+  overflow-x: auto;
   gap: 2rem;
+  padding-bottom: 3rem; /* Space for scrollbar */
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.sliderContainer::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
 }
 
 .card {
+  flex: 0 0 320px; /* Fixed width for slider cards */
+  scroll-snap-align: start;
   position: relative;
   border-radius: var(--border-radius);
   overflow: hidden;
   cursor: pointer;
   aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 768px) {
+  .card {
+    flex: 0 0 280px;
+  }
 }
 
 .imageWrapper {
@@ -104,16 +122,4 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-}
-
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
 }

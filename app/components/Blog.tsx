@@ -1,13 +1,14 @@
 "use client";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import styles from "./Blog.module.css";
 import { ArrowRight, Calendar } from "lucide-react";
 
 export default function Blog() {
   const posts = [
-    { title: "Best Time To Visit Sri Lanka", cat: "Travel Guide", date: "Oct 12, 2025", image: "/galle_fort.png" },
-    { title: "The Ultimate Packing Guide", cat: "Tips", date: "Sep 28, 2025", image: "/galle_fort.png" },
-    { title: "Hidden Gems in the Hill Country", cat: "Destinations", date: "Sep 15, 2025", image: "/luxury_hotel.png" }
+    { title: "Best Time To Visit Sri Lanka", cat: "Travel Guide", date: "Oct 12, 2024", image: "/galle_fort.png" },
+    { title: "The Ultimate Packing Guide", cat: "Tips", date: "Sep 28, 2024", image: "/tea_estate.png" },
+    { title: "Hidden Gems in the Hill Country", cat: "Destinations", date: "Sep 15, 2024", image: "/luxury_hotel.png" }
   ];
 
   return (
@@ -37,9 +38,9 @@ export default function Blog() {
                   <Calendar size={14}/> {post.date}
                 </div>
                 <h3>{post.title}</h3>
-                <button className={styles.readMore}>
+                <Link href="/blog" className={styles.readMore}>
                   Read Article <ArrowRight size={16} />
-                </button>
+                </Link>
               </div>
             </motion.div>
           ))}

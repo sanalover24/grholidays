@@ -24,7 +24,7 @@ export default function PlannerPage() {
     e.preventDefault();
     const text = `Hello Grand Royal Tours! I'd like to plan a trip.\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone}\n*Destination:* ${formData.destination}\n*Dates:* ${formData.arrival} to ${formData.departure}\n*Guests:* ${formData.guests}\n*Interests:* ${formData.interests}\n*Message:* ${formData.message}`;
     const encodedMessage = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/94740938060?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/94778141299?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');
   };
 

@@ -15,8 +15,8 @@ export default function HeroSection() {
     e.preventDefault();
     const message = `Hello Grand Royal Tours! I'd like to start planning a trip.\n\n*Destination:* ${destination || 'Not decided'}\n*Arrival:* ${arrival || 'Not decided'}\n*Departure:* ${departure || 'Not decided'}\n*Guests:* ${guests}`;
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/94740938060?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+    const whatsappUrl = `https://wa.me/94778141299?text=${encodedMessage}`;
+    window.open(whatsappUrl, "_blank");
   };
 
   return (

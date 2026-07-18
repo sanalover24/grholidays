@@ -13,12 +13,12 @@ const contactDetails = [
   {
     icon: <Phone size={24} />,
     title: "Phone Number",
-    description: "+94 77 123 4567", // Placeholder
+    description: "+94 77 814 1299", // Placeholder
   },
   {
     icon: <Mail size={24} />,
     title: "Email Address",
-    description: "hello@grholidays.com", // Placeholder
+    description: "grandroyalholiday@gmail.com", // Placeholder
   },
 ];
 

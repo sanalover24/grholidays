@@ -22,6 +22,9 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Grand Royal Holidays | Luxury Tours Sri Lanka",
   description: "Discover Sri Lanka Beyond Expectations. Create unforgettable luxury journeys.",
+  icons: {
+    icon: "/grholidays_transparent.png",
+  }
 };
 
 export default function RootLayout({

@@ -1,22 +1,42 @@
 "use client";
+import React, { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import styles from "./Destinations.module.css";
 import { Sun, CloudRain, Clock, Calendar } from "lucide-react";
 
 export default function Destinations() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (scrollRef.current) {
+        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+        // If we are near the end, smooth scroll back to the start
+        if (scrollLeft + clientWidth >= scrollWidth - 50) {
+          scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          // Scroll forward by one card (approx 320px + gap)
+          scrollRef.current.scrollBy({ left: 340, behavior: 'smooth' });
+        }
+      }
+    }, 3500); // Auto slide every 3.5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   const destinations = [
-    { name: "Sigiriya", image: "/galle_fort.png", temp: "28°C", season: "Jan - Apr", duration: "2 Days" },
-    { name: "Kandy", image: "/galle_fort.png", temp: "24°C", season: "Dec - Apr", duration: "2 Days" },
-    { name: "Ella", image: "/sri_lankan_food.png", temp: "20°C", season: "Jan - May", duration: "3 Days" },
-    { name: "Yala", image: "/hero_beach.png", temp: "30°C", season: "Feb - Jul", duration: "2 Days" },
-    { name: "Mirissa", image: "/happy_couple.png", temp: "31°C", season: "Nov - Apr", duration: "3 Days" },
-    { name: "Galle", image: "/tea_estate.png", temp: "29°C", season: "Dec - Apr", duration: "2 Days" },
-    { name: "Nuwara Eliya", image: "/luxury_van.png", temp: "16°C", season: "Feb - May", duration: "2 Days" },
-    { name: "Bentota", image: "/culture_temple.png", temp: "30°C", season: "Oct - Apr", duration: "3 Days" },
-    { name: "Colombo", image: "/luxury_safari.png", temp: "31°C", season: "Dec - Mar", duration: "1 Day" },
-    { name: "Trincomalee", image: "/galle_fort.png", temp: "33°C", season: "May - Oct", duration: "3 Days" },
-    { name: "Jaffna", image: "/luxury_hotel.png", temp: "32°C", season: "Feb - Sep", duration: "2 Days" },
-    { name: "Arugam Bay", image: "/galle_fort.png", temp: "31°C", season: "May - Sep", duration: "4 Days" }
+    { name: "Sigiriya", image: "/destinations/sigiriya.jpg", temp: "28°C", season: "Jan - Apr", duration: "2 Days" },
+    { name: "Kandy", image: "/destinations/kandy.jpg", temp: "24°C", season: "Dec - Apr", duration: "2 Days" },
+    { name: "Ella", image: "/destinations/ella.jpg", temp: "20°C", season: "Jan - May", duration: "3 Days" },
+    { name: "Yala", image: "/destinations/yala.jpg", temp: "30°C", season: "Feb - Jul", duration: "2 Days" },
+    { name: "Mirissa", image: "/destinations/mirissa.jpg", temp: "31°C", season: "Nov - Apr", duration: "3 Days" },
+    { name: "Galle", image: "/destinations/galle.jpg", temp: "29°C", season: "Dec - Apr", duration: "2 Days" },
+    { name: "Nuwara Eliya", image: "/destinations/nuwara_eliya.jpg", temp: "16°C", season: "Feb - May", duration: "2 Days" },
+    { name: "Bentota", image: "/destinations/bentota.jpg", temp: "30°C", season: "Oct - Apr", duration: "3 Days" },
+    { name: "Colombo", image: "/destinations/colombo.jpg", temp: "31°C", season: "Dec - Mar", duration: "1 Day" },
+    { name: "Trincomalee", image: "/destinations/trincomalee.jpg", temp: "33°C", season: "May - Oct", duration: "3 Days" },
+    { name: "Jaffna", image: "/destinations/jaffna.jpg", temp: "32°C", season: "Feb - Sep", duration: "2 Days" },
+    { name: "Arugam Bay", image: "/destinations/arugam_bay.jpg", temp: "31°C", season: "May - Sep", duration: "4 Days" }
   ];
 
   return (
@@ -28,7 +48,7 @@ export default function Destinations() {
           <p className={styles.description}>Discover the most breathtaking locations across our beautiful island.</p>
         </div>
 
-        <div className={styles.grid}>
+        <div className={styles.sliderContainer} ref={scrollRef}>
           {destinations.map((dest, i) => (
             <motion.div 
               key={i}
@@ -56,4 +76,3 @@ export default function Destinations() {
     </section>
   );
 }
-

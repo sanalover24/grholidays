@@ -64,7 +64,7 @@ export default function TourSidebar() {
         </div>
         <div className={styles.contactInfo}>
           <p className={styles.contactText}>Need immediate assistance?</p>
-          <a href="tel:+94112306961" className={styles.contactNumber}>+94 11 230 6961</a>
+          <a href="tel:+94778141299" className={styles.contactNumber}>+94 77 814 1299</a>
         </div>
       </div>
     </aside>

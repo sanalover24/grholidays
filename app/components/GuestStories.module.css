@@ -1,5 +1,5 @@
 .section {
-  padding: 8rem 0;
+  padding: 4.5rem 0;
   background-color: #fcfcfc; /* Very light clean background to make photos pop */
   overflow: hidden;
   position: relative;
@@ -44,7 +44,119 @@
   display: flex;
   overflow: hidden;
   user-select: none;
-  padding: 2rem 0; /* Extra padding for scale hover effect */
+  padding: 1rem 0; /* Reduced padding from 2rem to make room for middle bar */
+}
+
+/* Middle Bar Styles */
+.middleBar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.middleContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1000px;
+  background: #ffffff;
+  padding: 1.5rem 3rem;
+  border-radius: 100px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.03);
+  position: relative;
+  z-index: 10;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.badgeIconReal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badgeText {
+  display: flex;
+  flex-direction: column;
+}
+
+.badgeTitle {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-dark);
+}
+
+.badgeRating {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.badgeRating svg {
+  color: #fbbf24;
+}
+
+.reviewSliderWrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  height: 60px; /* Fixed height so layout doesn't jump */
+  margin: 0 2rem;
+  position: relative;
+}
+
+.reviewSlide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.reviewStars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 0.3rem;
+}
+
+.reviewText {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--color-dark);
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 0 0.3rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reviewAuthor {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
 }
 
 .marqueeContent {
@@ -170,6 +282,20 @@
   .caption {
     font-size: 1rem;
     padding: 2rem 1rem 1rem 1rem;
+  }
+  .middleContent {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+  .reviewSliderWrapper {
+    height: 80px;
+    margin: 1rem 0;
+  }
+  .reviewText {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 }
 

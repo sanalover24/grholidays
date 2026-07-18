@@ -1,6 +1,9 @@
 .hero {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
+  padding-top: 120px; /* Prevent overlap with fixed/absolute navbar */
+  padding-bottom: 60px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -39,7 +42,6 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding-top: 80px; /* Offset for navbar */
   gap: 4rem;
 }
 

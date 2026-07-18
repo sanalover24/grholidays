@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Navbar.module.css";
 import { Menu, X, ChevronDown, Search, MessageSquare } from "lucide-react";
+import { toursData } from "../data/toursData";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,16 +34,12 @@ export default function Navbar() {
             </Link>
             <div className={styles.dropdownMenu}>
               <Link href="/tours/chalo-colombo">Chalo Colombo, Haalo Sri Lanka</Link>
-              <Link href="/tours/beach">Beach Tours</Link>
-              <Link href="/tours/cultural">Cultural Tours</Link>
-              <Link href="/tours/adventure">Adventure Tours</Link>
-              <Link href="/tours/wildlife">Wildlife Tours</Link>
-              <Link href="/tours/ayurvedic">Ayurvedic Tours</Link>
-              <Link href="/tours/hill-country">Hill Country Tours</Link>
-              <Link href="/tours/honeymoon">Honeymoon Tours</Link>
-              <Link href="/tours/family">Family Tours</Link>
-              <Link href="/tours/golf">Golf Tours</Link>
-              <Link href="/tours/ramayana">Ramayana Tours</Link>
+              {Object.values(toursData)
+                .filter(cat => cat.packages.length > 0)
+                .map(cat => (
+                  <Link key={cat.id} href={`/tours/${cat.id}`}>{cat.title}</Link>
+                ))
+              }
             </div>
           </div>
           <Link href="/destinations">Destinations</Link>
@@ -105,11 +102,12 @@ export default function Navbar() {
                       style={{ overflow: 'hidden' }}
                     >
                       <Link href="/tours/chalo-colombo" onClick={() => setMobileMenuOpen(false)}>Chalo Colombo</Link>
-                      <Link href="/tours/beach" onClick={() => setMobileMenuOpen(false)}>Beach Tours</Link>
-                      <Link href="/tours/cultural" onClick={() => setMobileMenuOpen(false)}>Cultural Tours</Link>
-                      <Link href="/tours/adventure" onClick={() => setMobileMenuOpen(false)}>Adventure Tours</Link>
-                      <Link href="/tours/wildlife" onClick={() => setMobileMenuOpen(false)}>Wildlife Tours</Link>
-                      <Link href="/tours/ayurvedic" onClick={() => setMobileMenuOpen(false)}>Ayurvedic Tours</Link>
+                      {Object.values(toursData)
+                        .filter(cat => cat.packages.length > 0)
+                        .map(cat => (
+                          <Link key={cat.id} href={`/tours/${cat.id}`} onClick={() => setMobileMenuOpen(false)}>{cat.title}</Link>
+                        ))
+                      }
                     </motion.div>
                   )}
                 </AnimatePresence>

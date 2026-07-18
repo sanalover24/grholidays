@@ -5,6 +5,7 @@ import styles from './about.module.css';
 import WhyChooseUs from '../components/WhyChooseUs';
 import TrustBar from '../components/TrustBar';
 import Process from '../components/Process';
+import MeetOurDriver from '../components/MeetOurDriver';
 
 export default function AboutPage() {
   return (
@@ -42,6 +43,7 @@ export default function AboutPage() {
       </section>
 
       <WhyChooseUs />
+      <MeetOurDriver />
       <Process />
       <TrustBar />
     </main>
