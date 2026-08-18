@@ -1,7 +1,141 @@
+/* ============================================
+   Gallery Page — Premium Album Design
+   ============================================ */
+
+/* ---- Hero Section ---- */
+.heroSection {
+  position: relative;
+  text-align: center;
+  padding: 160px 20px 80px;
+  background: linear-gradient(168deg, var(--color-dark) 0%, var(--color-primary) 60%, var(--color-accent) 100%);
+  overflow: hidden;
+}
+
+.heroBgPattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(205, 166, 82, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(52, 224, 161, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 1.25rem;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 550px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ---- Tab Bar ---- */
+.tabBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 0 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #6b7280;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  font-family: var(--font-body);
+}
+
+.tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(11, 43, 74, 0.04);
+}
+
+.tabActive {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 14px rgba(11, 43, 74, 0.25);
+}
+
+.tabActive:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.tabCount {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+}
+
+.tabActive .tabCount {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Album Description */
+.albumDescription {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+  padding-left: 4px;
+}
+
+.photoCountText {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-bottom: 1.5rem;
+  padding-left: 4px;
+  font-weight: 500;
+}
+
+/* ---- Masonry Grid ---- */
 .galleryGrid {
   column-count: 3;
-  column-gap: 1.5rem;
-  padding: 2rem 0;
+  column-gap: 1rem;
+  padding: 0.5rem 0 2rem;
 }
 
 @media (max-width: 1024px) {
@@ -13,44 +147,107 @@
 @media (max-width: 640px) {
   .galleryGrid {
     column-count: 1;
+    column-gap: 0.75rem;
   }
 }
 
 .galleryItem {
   break-inside: avoid;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   position: relative;
   border-radius: 16px;
   overflow: hidden;
   cursor: zoom-in;
-  background-color: #eee;
+  background-color: #f3f4f6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.4s ease;
+}
+
+.galleryItem:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .galleryImage {
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .galleryItem:hover .galleryImage {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .imageOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+  background: linear-gradient(
+    to top,
+    rgba(6, 24, 44, 0.6) 0%,
+    rgba(6, 24, 44, 0.1) 40%,
+    transparent 60%
+  );
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s ease;
   pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.25rem;
 }
 
 .galleryItem:hover .imageOverlay {
   opacity: 1;
 }
 
-/* Lightbox styles */
+.imageOverlayIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.galleryItem:hover .imageOverlayIcon {
+  transform: scale(1.1);
+}
+
+/* ---- Load More ---- */
+.loadMoreWrap {
+  text-align: center;
+  padding: 1rem 0 3rem;
+}
+
+.loadMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-body);
+}
+
+.loadMoreBtn:hover {
+  border-color: var(--color-primary);
+  background: rgba(11, 43, 74, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(11, 43, 74, 0.1);
+}
+
+/* ---- Lightbox ---- */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -58,8 +255,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(6, 24, 44, 0.95);
-  backdrop-filter: blur(8px);
+  background-color: rgba(6, 24, 44, 0.96);
+  backdrop-filter: blur(12px);
 }
 
 .lightboxContent {
@@ -75,14 +272,15 @@
   max-width: 90vw;
   max-height: 90vh;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
-.closeButton, .navButton {
+.closeButton,
+.navButton {
   position: absolute;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: white;
   border-radius: 50%;
   width: 50px;
@@ -93,10 +291,12 @@
   cursor: pointer;
   transition: all 0.3s ease;
   z-index: 10;
+  backdrop-filter: blur(4px);
 }
 
-.closeButton:hover, .navButton:hover {
-  background: rgba(255,255,255,0.2);
+.closeButton:hover,
+.navButton:hover {
+  background: rgba(255, 255, 255, 0.18);
   transform: scale(1.1);
 }
 
@@ -106,40 +306,88 @@
 }
 
 .prevButton {
+  position: absolute;
   left: 2rem;
   top: 50%;
   transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  backdrop-filter: blur(4px);
 }
+
 .prevButton:hover {
+  background: rgba(255, 255, 255, 0.18);
   transform: translateY(-50%) scale(1.1);
 }
 
 .nextButton {
+  position: absolute;
   right: 2rem;
   top: 50%;
   transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  backdrop-filter: blur(4px);
 }
+
 .nextButton:hover {
+  background: rgba(255, 255, 255, 0.18);
   transform: translateY(-50%) scale(1.1);
 }
 
-.heroSection {
-  text-align: center;
-  padding: 160px 20px 80px;
-  background: linear-gradient(to bottom, var(--color-background) 0%, #ffffff 100%);
-}
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 140px 16px 60px;
+  }
 
-.heroTitle {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-  line-height: 1.1;
-}
+  .tabBar {
+    padding: 1.5rem 0 0.75rem;
+  }
 
-.heroSubtitle {
-  font-size: 1.1rem;
-  color: var(--color-text);
-  max-width: 600px;
-  margin: 0 auto;
-  opacity: 0.8;
+  .tab {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+
+  .prevButton,
+  .nextButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .prevButton {
+    left: 1rem;
+  }
+
+  .nextButton {
+    right: 1rem;
+  }
+
+  .closeButton {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+  }
 }

@@ -8,43 +8,65 @@ export const metadata = {
   description: "Memories from our happy guests touring Sri Lanka with our drivers.",
 };
 
-export default async function GalleryPage() {
-  // Read images from the public/gallery directory
-  const galleryDir = path.join(process.cwd(), "public", "gallery");
-  
-  let imageFiles: string[] = [];
+interface Album {
+  id: string;
+  title: string;
+  subtitle: string;
+  folder: string;
+  cover: string;
+  images: string[];
+}
+
+function readImagesFromDir(dirName: string): string[] {
+  const dir = path.join(process.cwd(), "public", dirName);
   try {
-    const files = fs.readdirSync(galleryDir);
-    // Filter for image files
-    imageFiles = files
+    const files = fs.readdirSync(dir);
+    return files
       .filter((file) => /\.(jpg|jpeg|png|gif|webp)$/i.test(file))
-      .map((file) => `/gallery/${file}`);
-  } catch (error) {
-    console.error("Failed to read gallery directory:", error);
+      .sort()
+      .map((file) => `/${dirName}/${file}`);
+  } catch {
+    return [];
   }
+}
+
+export default async function GalleryPage() {
+  const albums: Album[] = [
+    {
+      id: "new-tour",
+      title: "Latest Tour Highlights",
+      subtitle: "Fresh memories from our most recent Sri Lanka adventures — August 2026",
+      folder: "new",
+      cover: "/new/tour-10.jpeg",
+      images: readImagesFromDir("new"),
+    },
+    {
+      id: "guest-stories",
+      title: "Guest Stories",
+      subtitle: "Heartwarming moments shared by our guests across their journeys",
+      folder: "gallery",
+      cover: "/gallery/PHOTO-2026-07-10-11-09-49.jpg",
+      images: readImagesFromDir("gallery"),
+    },
+  ];
+
+  const totalPhotos = albums.reduce((sum, a) => sum + a.images.length, 0);
 
   return (
     <main>
       <section className={styles.heroSection}>
-        <div className="container">
-          <h1 className={styles.heroTitle}>Our Happy Guests</h1>
+        <div className={styles.heroBgPattern} />
+        <div className="container" style={{ position: "relative", zIndex: 1 }}>
+          <span className={styles.heroBadge}>📸 {totalPhotos} Photos</span>
+          <h1 className={styles.heroTitle}>Our Guest Gallery</h1>
           <p className={styles.heroSubtitle}>
-            Glimpses of unforgettable memories and beautiful journeys across Sri Lanka with our dedicated drivers.
+            Glimpses of unforgettable memories and beautiful journeys across Sri Lanka
+            with Grand Royal Holidays.
           </p>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          {imageFiles.length > 0 ? (
-            <GalleryGrid images={imageFiles} />
-          ) : (
-            <p style={{ textAlign: "center", padding: "4rem 0" }}>
-              No photos available in the gallery yet.
-            </p>
-          )}
-        </div>
-      </section>
+      <GalleryGrid albums={albums} />
     </main>
   );
 }

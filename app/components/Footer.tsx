@@ -1,8 +1,19 @@
 "use client";
 import styles from "./Footer.module.css";
 import Link from "next/link";
+import { useEffect } from "react";
 
 export default function Footer() {
+  useEffect(() => {
+    if (document.getElementById("TA_excellent551") && !document.getElementById("ta-script-footer")) {
+      const script = document.createElement("script");
+      script.id = "ta-script-footer";
+      script.src = "https://www.jscache.com/wejs?wtype=excellent&uniq=551&locationId=34549572&lang=en_US&display_version=2";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
   return (
     <footer className={styles.footer}>
       <div className={`container`}>
@@ -63,7 +74,15 @@ export default function Footer() {
         <div className={styles.bottomBar}>
           <p>&copy; {new Date().getFullYear()} Grand Royal Holidays. All Rights Reserved.</p>
           <div className={styles.awards}>
-            <span>Rated Excellent on TripAdvisor</span>
+            <div id="TA_excellent551" className="TA_excellent">
+              <ul id="jtqX6bX" className="TA_links X43JZfN">
+                <li id="nMcYSPJLYCB" className="ge2Dor84">
+                  <a target="_blank" href="https://www.tripadvisor.com/Attraction_Review-g297897-d34549572-Reviews-Grand_Royal_Holidays-Negombo_Western_Province.html">
+                    <img src="https://static.tacdn.com/img2/brand_refresh/Tripadvisor_lockup_horizontal_secondary_registered.svg" alt="TripAdvisor" className="widEXCIMG" id="CDSWIDEXCLOGO"/>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

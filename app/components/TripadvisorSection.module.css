@@ -1,0 +1,491 @@
+/* ============================================
+   Tripadvisor Section — Premium Redesign
+   ============================================ */
+
+.section {
+  position: relative;
+  padding: 80px 0 100px;
+  background: linear-gradient(168deg, #f8faf9 0%, #eef7f2 35%, #f0f4f8 70%, #faf9f6 100%);
+  overflow: hidden;
+}
+
+/* Decorative background orbs */
+.bgOrb1 {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(52, 224, 161, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bgOrb2 {
+  position: absolute;
+  bottom: -100px;
+  left: -60px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(0, 170, 108, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #34E0A1 0%, #00AA6C 100%);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: #0B2B4A;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: #5a6a78;
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* ---- Main Grid (2 col) ---- */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: 420px 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ---- Hero Card (Left) ---- */
+.heroCard {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #00473a 0%, #003d32 40%, #002a23 100%);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 20px 50px rgba(0, 70, 50, 0.15);
+}
+
+.heroCardInner {
+  padding: 2.5rem 2rem;
+  position: relative;
+}
+
+/* TripAdvisor Logo Block */
+.taLogoBlock {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 0;
+}
+
+.taOwlWrap {
+  width: 68px;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.taOwl {
+  filter: brightness(0) invert(1);
+  width: 42px;
+  height: 42px;
+}
+
+.taInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taName {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.taRatingRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.taScore {
+  font-family: var(--font-numbers);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #34E0A1;
+  line-height: 1;
+}
+
+.taStars {
+  display: flex;
+  gap: 3px;
+}
+
+.taStarCircle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #34E0A1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taExcellent {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(52, 224, 161, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Dividers */
+.heroDivider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.12), transparent);
+  margin: 1.75rem 0;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.3s ease;
+}
+
+.statItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.statValue {
+  font-family: var(--font-numbers);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.statLabel svg {
+  color: #34E0A1;
+  opacity: 0.7;
+}
+
+/* QR Code Block */
+.qrBlock {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.qrWrap {
+  width: 90px;
+  height: 90px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrImage {
+  width: 78px;
+  height: 78px;
+  border-radius: 8px;
+}
+
+.qrText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.qrLabel {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.4;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #34E0A1 0%, #00AA6C 100%);
+  color: #003d32;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(52, 224, 161, 0.25);
+}
+
+.ctaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(52, 224, 161, 0.35);
+}
+
+.ctaBtn svg {
+  transition: transform 0.3s ease;
+}
+
+.ctaBtn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---- Reviews Column (Right) ---- */
+.reviewsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.reviewCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.reviewCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0, 70, 50, 0.08);
+  border-color: rgba(52, 224, 161, 0.2);
+}
+
+.reviewQuote {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  color: #34E0A1;
+  opacity: 0.25;
+}
+
+.reviewStars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.reviewDate {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.reviewTitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0B2B4A;
+  margin-bottom: 0.5rem;
+}
+
+.reviewText {
+  font-size: 0.975rem;
+  color: #374151;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+.reviewAuthor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reviewAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #34E0A1, #00AA6C);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reviewName {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0B2B4A;
+}
+
+.reviewLocation {
+  display: block;
+  font-size: 0.78rem;
+  color: #8899a6;
+}
+
+/* Write a Review Button */
+.writeReviewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border: 2px dashed rgba(52, 224, 161, 0.35);
+  border-radius: 16px;
+  color: #00AA6C;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.writeReviewBtn:hover {
+  background: rgba(52, 224, 161, 0.06);
+  border-color: #34E0A1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(52, 224, 161, 0.12);
+}
+
+.writeReviewBtn svg {
+  transition: transform 0.3s ease;
+}
+
+.writeReviewBtn:hover svg:last-child {
+  transform: translateX(3px);
+}
+
+.writeReviewOwl {
+  filter: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1023px) {
+  .heroCard {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 50px 0 60px;
+  }
+
+  .heroCardInner {
+    padding: 2rem 1.5rem;
+  }
+
+  .taLogoBlock {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .taInfo {
+    align-items: center;
+  }
+
+  .statsGrid {
+    gap: 0.6rem;
+  }
+
+  .statValue {
+    font-size: 1.25rem;
+  }
+
+  .qrBlock {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .qrText {
+    align-items: center;
+  }
+
+  .reviewCard {
+    padding: 1.5rem 1.25rem;
+  }
+}

@@ -1,5 +1,6 @@
 import HeroSection from "./components/HeroSection";
 import GuestStories from "./components/GuestStories";
+import TripadvisorSection from "./components/TripadvisorSection";
 import Destinations from "./components/Destinations";
 import SignatureExperiences from "./components/SignatureExperiences";
 import MeetOurDriver from "./components/MeetOurDriver";
@@ -11,11 +12,12 @@ export default function Home() {
   return (
     <main>
       <HeroSection />
-      <MeetOurDriver />
       <HomeTours />
+      <MeetOurDriver />
+      <SignatureExperiences />
+      <TripadvisorSection />
       <GuestStories />
       <Destinations />
-      <SignatureExperiences />
       <Blog />
       <FinalCTA />
     </main>
